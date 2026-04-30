@@ -1,0 +1,49 @@
+{% extends 'doctor/base.html' %}
+
+{% block title %}Maqolalar{% endblock %}
+
+{% block content %}
+
+  <section style="padding: 30px; background: #f9f9f9; min-height: 90vh;">
+    <div style="display: flex; justify-content: space-between; align-items: center; margin-bottom: 25px;">
+      <h2 style="color: #1976d2; font-size: 28px; margin: 0;">📰 Maqolalar</h2>
+      <a href="{% url 'article_create' %}" 
+         style="background: #1976d2; color: #fff; padding: 10px 18px; border-radius: 8px; text-decoration: none; font-weight: bold; transition: 0.3s;">
+        ➕ Yangi maqola qo‘shish
+      </a>
+    </div>
+
+{% if articles %}
+  <div style="display: grid; grid-template-columns: repeat(auto-fill, minmax(300px, 1fr)); gap: 20px;">
+    {% for article in articles %}
+      <div style="
+          background: #fff; 
+          padding: 20px; 
+          border-radius: 12px; 
+          box-shadow: 0 4px 12px rgba(0,0,0,0.1); 
+          transition: transform 0.3s, box-shadow 0.3s;
+      " onmouseover="this.style.transform='translateY(-5px)'; this.style.boxShadow='0 8px 20px rgba(0,0,0,0.15)';"
+         onmouseout="this.style.transform='translateY(0)'; this.style.boxShadow='0 4px 12px rgba(0,0,0,0.1)';">
+
+        <h3 style="color:#333; margin-bottom: 10px;">{{ article.title }}</h3>
+        <p style="color: #555; font-size: 14px; margin-bottom: 8px;">
+          ✍️ <b>{{ article.author.username }}</b> — 
+          <small style="color:#777;">{{ article.created_at|date:"d-m-Y H:i" }}</small>
+        </p>
+        <p style="color:#444; line-height:1.5; font-size:15px;">{{ article.content|truncatewords:25 }}</p>
+
+        <div style="margin-top: 15px; text-align:right;">
+          <a href="{% url 'article_detail' article.id %}" 
+             style="background: #1976d2; color:#fff; padding:8px 14px; border-radius:6px; text-decoration:none; font-size:14px; transition:0.3s;">
+             📖 Batafsil o‘qish
+          </a>
+        </div>
+      </div>
+    {% endfor %}
+  </div>
+{% else %}
+  <p style="color: #888; font-size: 18px;">Hozircha maqolalar mavjud emas.</p>
+{% endif %}
+
+  </section>
+{% endblock %}

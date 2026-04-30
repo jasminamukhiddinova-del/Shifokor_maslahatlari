@@ -1,0 +1,35 @@
+header {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+}
+
+header h1 {
+    font-size: 24px;
+}
+
+.consultation-box {
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    gap: 25px;
+}
+
+.doctor-img img {
+    width: 80%;
+}
+
+iframe {
+    width: 100%;
+    height: 480px;
+}
+
+/* Tugmalar yonma-yon */
+.send-btn,
+.articles-link {
+    width: 48%;
+}
+
+.btn-group {
+    display: flex;
+    justify-content: space-between;
+}

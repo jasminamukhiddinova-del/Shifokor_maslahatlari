@@ -1,0 +1,84 @@
+{% load static %}
+<!DOCTYPE html>
+<html lang="uz">
+<head>
+<meta charset="UTF-8">
+<title>Chat</title>
+<link rel="stylesheet" href="{% static 'doctor/style.css' %}">
+<style>
+  body { font-family: Arial, sans-serif; background: #f0f0f0; margin:0; padding:0;}
+  .chat-box { max-width: 650px; margin: 40px auto; background: #fff; padding:20px; border-radius:12px; box-shadow:0 4px 12px rgba(0,0,0,0.1);}
+  .chat-box h2 { color:#00796b; margin-bottom:15px; text-align:center;}
+  .messages { max-height:400px; overflow-y:auto; margin-bottom:20px; border:1px solid #ddd; padding:15px; border-radius:6px; background:#fafafa;}
+  .message { margin-bottom:15px; padding:8px; border-radius:6px;}
+  .message strong { color:#00796b;}
+  .message.sent { background:#e0f7fa; text-align:right;}
+  .message.received { background:#f1f1f1; text-align:left;}
+  textarea { width:100%; height:70px; padding:10px; font-size:14px; border-radius:6px; border:1px solid #ccc; resize:none;}
+  button { margin-top:10px; padding:10px 15px; background-color:#00796b; color:white; border:none; border-radius:6px; cursor:pointer; width:100%; font-size:15px;}
+  button:hover { background-color:#004d40;}
+  #status { margin-top:5px; color:green; font-size:13px;}
+</style>
+</head>
+<body>
+
+<div class="chat-box">
+  <h2>🗨️ {{ other_user.username }} bilan suhbat</h2>
+
+  <div id="chat-box" class="messages">
+    {% for msg in messages %}
+      <div class="message {% if msg.sender == request.user %}sent{% else %}received{% endif %}">
+        <strong>{{ msg.sender.username }}:</strong> {{ msg.content }} <small>({{ msg.timestamp|date:"H:i:s" }})</small>
+      </div>
+    {% empty %}
+      <p>Hozircha hech qanday xabar yo‘q.</p>
+    {% endfor %}
+  </div>
+
+  <textarea id="chat-input" placeholder="Xabar kiriting..."></textarea>
+  <button onclick="sendMessage()">✉️ Yuborish</button>
+  <div id="status"></div>
+</div>
+
+<script>
+  if (!window.userId) {
+      window.userId = "{{ other_user.id|escapejs }}";
+  }
+
+  const ws_scheme = window.location.protocol === "https:" ? "wss" : "ws";
+  const chatSocket = new WebSocket(
+      ws_scheme + "://" + window.location.host + "/ws/chat/" + window.userId + "/"
+  );
+
+  chatSocket.onmessage = function(e) {
+      const data = JSON.parse(e.data);
+      const box = document.getElementById("chat-box");
+
+      const msgDiv = document.createElement("div");
+      msgDiv.className = data.username === "{{ request.user.username }}" ? "message sent" : "message received";
+      msgDiv.innerHTML = `<strong>${data.username}:</strong> ${data.message} <small>(${data.timestamp})</small>`;
+      box.appendChild(msgDiv);
+      box.scrollTop = box.scrollHeight;
+  };
+
+  chatSocket.onclose = function(e) {
+      console.error("Chat socket closed unexpectedly");
+      document.getElementById("status").innerText = "Server bilan bog'lanishda xatolik!";
+  };
+
+  function sendMessage() {
+      const input = document.getElementById("chat-input");
+      const message = input.value.trim();
+      if (message === "") return;
+
+      chatSocket.send(JSON.stringify({ message: message }));
+      input.value = "";
+  }
+
+  document.getElementById("chat-input").addEventListener("keypress", function(e) {
+      if (e.key === "Enter") sendMessage();
+  });
+</script>
+
+</body>
+</html>

@@ -1,0 +1,16 @@
+{% extends 'doctor/base.html' %}
+
+{% block content %}
+  <div style="max-width:700px; margin:30px auto; background:#fff; padding:30px; border-radius:12px; box-shadow:0 4px 12px rgba(0,0,0,0.1);">
+    <h2 style="color:#00796b;">{{ article.title }}</h2>
+    <p style="color:#888;">📅 {{ article.uploaded_at|date:"d.m.Y" }} | 👨‍⚕️ {{ article.doctor.username }}</p>
+    <hr>
+    {% if article.file %}
+      <a href="{{ article.file.url }}" target="_blank" style="background:#00796b; color:white; padding:10px 20px; border-radius:8px; text-decoration:none;">
+        📄 Faylni yuklab olish
+      </a>
+    {% endif %}
+    <br><br>
+    <a href="{% url 'article_list' %}" style="color:#00796b;">← Orqaga</a>
+  </div>
+{% endblock %}

@@ -1,0 +1,160 @@
+{% extends 'doctor/base.html' %}
+{% load static %}
+
+{% block content %}
+<style>
+  .edit-profile-container {
+    max-width: 550px;
+    margin: 40px auto;
+    background: #fff;
+    border-radius: 16px;
+    padding: 35px;
+    box-shadow: 0 8px 24px rgba(0,0,0,0.1);
+  }
+
+  .edit-profile-container h2 {
+    text-align: center;
+    color: #00796b;
+    margin-bottom: 25px;
+  }
+
+  .form-group {
+    margin-bottom: 18px;
+    text-align: left;
+  }
+
+  .form-group label {
+    display: block;
+    font-weight: bold;
+    color: #555;
+    margin-bottom: 6px;
+    font-size: 14px;
+  }
+
+  .form-input {
+    width: 100%;
+    padding: 11px 14px;
+    border: 1px solid #ddd;
+    border-radius: 8px;
+    font-size: 14px;
+    outline: none;
+    transition: border 0.3s;
+    box-sizing: border-box;
+  }
+
+  .form-input:focus {
+    border-color: #00796b;
+    box-shadow: 0 0 6px rgba(0,121,107,0.2);
+  }
+
+  .save-btn {
+    width: 100%;
+    padding: 13px;
+    background: linear-gradient(90deg, #00796b, #26a69a);
+    border: none;
+    border-radius: 8px;
+    color: white;
+    font-size: 16px;
+    cursor: pointer;
+    transition: 0.3s;
+    margin-top: 10px;
+  }
+
+  .save-btn:hover {
+    background: linear-gradient(90deg, #004d40, #00796b);
+    transform: translateY(-2px);
+  }
+
+  .messages-list {
+    list-style: none;
+    padding: 0;
+    margin-bottom: 15px;
+  }
+
+  .messages-list li {
+    background: #e8f5e9;
+    color: #2e7d32;
+    padding: 10px;
+    border-radius: 8px;
+    margin-bottom: 5px;
+    font-size: 14px;
+  }
+
+  .back-link {
+    display: block;
+    text-align: center;
+    margin-top: 15px;
+    color: #00796b;
+    text-decoration: none;
+    font-size: 14px;
+  }
+
+  .back-link:hover {
+    text-decoration: underline;
+  }
+
+  .avatar-preview {
+    display: block;
+    width: 80px;
+    height: 80px;
+    border-radius: 50%;
+    object-fit: cover;
+    margin: 0 auto 15px;
+    border: 3px solid #00796b;
+  }
+</style>
+
+<div class="edit-profile-container">
+  <h2>✏️ Profilni tahrirlash</h2>
+
+  {% if messages %}
+    <ul class="messages-list">
+      {% for message in messages %}
+        <li>{{ message }}</li>
+      {% endfor %}
+    </ul>
+  {% endif %}
+
+  {% if request.user.profile.avatar %}
+    <img src="{{ request.user.profile.avatar.url }}" alt="Avatar" class="avatar-preview">
+  {% endif %}
+
+  <form method="post" enctype="multipart/form-data">
+    {% csrf_token %}
+
+    <div class="form-group">
+      <label>Ism</label>
+      {{ form.first_name }}
+    </div>
+
+    <div class="form-group">
+      <label>Familiya</label>
+      {{ form.last_name }}
+    </div>
+
+    <div class="form-group">
+      <label>Email</label>
+      {{ form.email }}
+    </div>
+
+    <div class="form-group">
+      <label>Telefon</label>
+      {{ form.phone }}
+    </div>
+
+    <div class="form-group">
+      <label>Haqida</label>
+      {{ form.bio }}
+    </div>
+
+    <div class="form-group">
+      <label>Profil rasmi</label>
+      {{ form.avatar }}
+    </div>
+
+    <button type="submit" class="save-btn">💾 Saqlash</button>
+  </form>
+
+  <a href="{% url 'profile' %}" class="back-link">← Profilga qaytish</a>
+</div>
+{% endblock %}

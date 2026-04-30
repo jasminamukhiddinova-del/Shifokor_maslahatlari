@@ -1,0 +1,5 @@
+{% for msg in messages %}
+  <p><strong>{{ msg.sender.username }}:</strong> {{ msg.message }}</p>
+{% empty %}
+  <p>Xabarlar yo‘q</p>
+{% endfor %}

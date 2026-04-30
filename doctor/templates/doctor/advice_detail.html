@@ -1,0 +1,7 @@
+{% extends 'doctor/base.html' %}
+{% block content %}
+<h2>{{ advice.title }}</h2>
+<p><strong>Shifokor:</strong> {{ advice.doctor.username }}</p>
+<p>{{ advice.izoh }}</p>
+<a href="{% url 'patient_advice_list' %}">🔙 Orqaga</a>
+{% endblock %}

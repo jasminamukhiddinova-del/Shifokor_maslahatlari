@@ -1,0 +1,41 @@
+{% extends "doctor/base.html" %}
+
+{% block title %}Biz haqimizda{% endblock %}
+
+{% block content %}
+  <section style="
+      min-height: 90vh; 
+      display: flex; 
+      justify-content: center; 
+      align-items: center; 
+      background: linear-gradient(135deg, #e3f2fd, #bbdefb);
+      padding: 40px;
+  ">
+    <div style="
+        background: #fff;
+        padding: 40px;
+        border-radius: 16px;
+        box-shadow: 0 6px 18px rgba(0,0,0,0.15);
+        width: 100%;
+        max-width: 600px;
+        text-align: center;
+        transition: transform 0.3s;
+    " onmouseover="this.style.transform='translateY(-5px)';" onmouseout="this.style.transform='translateY(0)';">
+
+    <h2>Biz haqimizda</h2>
+    <p>
+      Online Shifokor Maslahatlari — bu bemorlar va shifokorlarni onlayn tarzda bog‘laydigan 
+      zamonaviy tizimdir. Maqsadimiz odamlarning sog‘lig‘i uchun tezkor maslahat 
+      va qo‘llab-quvvatlashni ta’minlashdir.</p>  
+      <br>Saytdan foydalanish videosi<br>
+          <video src="/rasm_videolar/tanishish_video.mp4" poster="/rasm_videolar/Снимок экрана 2025-10-30 161730.png" width="320" height="240"  muted controls>
+        <title>Sizning brauzeringiz video tegini qo‘llab-quvvatlamaydi</title> 
+          </video>
+    <p>
+      Ushbu tizim 2025-yil yaratilgan va yangilanib kelinmoqda.
+    </p>
+  </section>
+{% endblock %}
+
+
+

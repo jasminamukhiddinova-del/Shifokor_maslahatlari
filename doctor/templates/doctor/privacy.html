@@ -1,0 +1,37 @@
+{% extends "doctor/base.html" %}
+
+{% block title %}Maxfiylik siyosati{% endblock %}
+
+{% block content %}
+  <section style="
+      min-height: 90vh; 
+      display: flex; 
+      justify-content: center; 
+      align-items: center; 
+      background: linear-gradient(135deg, #e3f2fd, #bbdefb);
+      padding: 40px;
+  ">
+    <div style="
+        background: #fff;
+        padding: 40px;
+        border-radius: 16px;
+        box-shadow: 0 6px 18px rgba(0,0,0,0.15);
+        width: 100%;
+        max-width: 600px;
+        text-align: justify;
+        transition: transform 0.3s;
+    " onmouseover="this.style.transform='translateY(-5px)';" onmouseout="this.style.transform='translateY(0)';">
+
+    <h2>Maxfiylik siyosati</h2>
+    <p>
+      Online Shifokor Maslahatlari foydalanuvchilarning shaxsiy ma’lumotlarini himoya qilishni 
+      o‘z zimmasiga oladi.
+    </p>
+    <ul>
+      <li>Ism va familiya, telefon va email yig‘iladi</li>
+      <li>Chat yozishmalari faqat xizmat sifatini oshirish uchun saqlanadi</li>
+      <li>Ma’lumotlar uchinchi shaxslarga berilmaydi</li>
+    </ul>
+    <p>Savollar uchun <a href="contact.html">Bog‘lanish</a> sahifasidan foydalaning.</p>
+  </section>
+{% endblock %}

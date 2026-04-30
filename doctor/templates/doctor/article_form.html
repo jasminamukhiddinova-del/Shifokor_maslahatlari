@@ -1,0 +1,30 @@
+{% extends 'doctor/base.html' %}
+
+{% block title %}Yangi maqola yuklash{% endblock %}
+
+{% block content %}
+
+  <section style="max-width: 750px; margin: 40px auto; background: #ffffff; padding: 30px; border-radius: 12px; box-shadow: 0 6px 15px rgba(0,0,0,0.1);">
+    <h2 style="margin-bottom: 25px; color:#1976d2; text-align:center;">📄 Yangi maqola yuklash</h2>
+
+
+<form method="POST" enctype="multipart/form-data" style="display:flex; flex-direction:column; gap:20px;">
+  {% csrf_token %}
+  {{ form.as_p }}
+
+  <button type="submit" style="
+      background:#1976d2;
+      color:#fff;
+      padding:12px;
+      border:none;
+      border-radius:8px;
+      font-size:16px;
+      font-weight:bold;
+      cursor:pointer;
+      transition:0.3s;">
+    ⬆️ Yuklash
+  </button>
+</form>
+
+  </section>
+{% endblock %}

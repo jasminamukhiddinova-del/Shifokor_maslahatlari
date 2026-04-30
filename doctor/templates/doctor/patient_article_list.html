@@ -1,0 +1,78 @@
+{% extends 'doctor/base.html' %}
+
+{% block content %}
+<style>
+  body {
+    font-family: 'Segoe UI', sans-serif;
+    background: #f4f7fa;
+  }
+
+  h2 {
+    text-align: center;
+    margin-bottom: 25px;
+    color: #2c3e50;
+  }
+
+  .article-list {
+    max-width: 800px;
+    margin: 0 auto;
+    padding: 0;
+    list-style: none;
+  }
+
+  .article-card {
+    background: #ffffff;
+    margin-bottom: 18px;
+    padding: 20px;
+    border-radius: 12px;
+    box-shadow: 0 4px 10px rgba(0, 0, 0, 0.08);
+    transition: transform 0.2s, box-shadow 0.2s;
+  }
+
+  .article-card:hover {
+    transform: translateY(-3px);
+    box-shadow: 0 6px 15px rgba(0, 0, 0, 0.12);
+  }
+
+  .article-title {
+    font-size: 18px;
+    font-weight: 600;
+    color: #34495e;
+    margin-bottom: 8px;
+  }
+
+  .article-link {
+    text-decoration: none;
+    font-weight: bold;
+    color: #1abc9c;
+  }
+
+  .article-link:hover {
+    text-decoration: underline;
+    color: #16a085;
+  }
+
+  .empty-message {
+    text-align: center;
+    font-style: italic;
+    color: #7f8c8d;
+    margin-top: 30px;
+  }
+</style>
+
+<h2>📚 Shifokor maqolalari</h2>
+<ul class="article-list">
+  {% for article in articles %}
+    <li class="article-card">
+      <div class="article-title">{{ article.title }}</div>
+      {% if article.file %}
+        <a class="article-link" href="{{ article.file.url }}" target="_blank">📖 O‘qish yoki Yuklab olish</a>
+      {% else %}
+        <span style="color:#e74c3c;">❌ Fayl mavjud emas</span>
+      {% endif %}
+    </li>
+  {% empty %}
+    <p class="empty-message">Hozircha maqolalar mavjud emas.</p>
+  {% endfor %}
+</ul>
+{% endblock %}

@@ -1,0 +1,121 @@
+{% load static %}
+
+<!DOCTYPE html>
+
+<html lang="uz">
+<head>
+    <meta charset="UTF-8">
+    <title>Izohlar</title>
+    <link rel="stylesheet" href="{% static 'doctor/style.css' %}">
+    <style>
+        body {
+            font-family: Arial, sans-serif;
+            background: #f4f6f9;
+            margin: 0;
+            padding: 0;
+        }
+    .container {
+        width: 60%;
+        margin: 30px auto;
+        background: #fff;
+        padding: 25px;
+        border-radius: 12px;
+        box-shadow: 0 4px 10px rgba(0,0,0,0.1);
+    }
+
+    h2, h3 {
+        text-align: center;
+        color: #333;
+    }
+
+    form {
+        margin-bottom: 20px;
+    }
+
+    form p {
+        margin-bottom: 10px;
+    }
+
+    textarea, input, button {
+        width: 100%;
+        padding: 10px;
+        border: 1px solid #ddd;
+        border-radius: 6px;
+        font-size: 14px;
+    }
+
+    button {
+        background: #007bff;
+        color: white;
+        border: none;
+        cursor: pointer;
+        transition: 0.3s;
+    }
+
+    button:hover {
+        background: #0056b3;
+    }
+
+    ul {
+        list-style: none;
+        padding: 0;
+    }
+
+    li {
+        background: #f9f9f9;
+        margin-bottom: 12px;
+        padding: 12px;
+        border-radius: 8px;
+        border: 1px solid #eee;
+    }
+
+    li b {
+        color: #007bff;
+    }
+
+    small {
+        display: block;
+        color: #666;
+        font-size: 12px;
+        margin-top: 5px;
+    }
+
+    .empty-msg {
+        text-align: center;
+        color: #777;
+        font-style: italic;
+    }
+</style>
+
+
+</head>
+<body>
+    <div class="container">
+        <h2>Izoh qoldiring</h2>
+        <form method="POST">
+            {% csrf_token %}
+            {{ form.as_p }}
+            <button type="submit">Yuborish</button>
+        </form>
+
+
+    <hr>
+
+    <h3>Qoldirilgan izohlar:</h3>
+    {% if comments %}
+        <ul>
+            {% for comment in comments %}
+                <li>
+                    <b>{{ comment.user.username }}</b>: {{ comment.text }}
+                    <small>{{ comment.created_at|date:"d-m-Y H:i" }}</small>
+                </li>
+            {% endfor %}
+        </ul>
+    {% else %}
+        <p class="empty-msg">Hozircha izoh yo‘q.</p>
+    {% endif %}
+</div>
+```
+
+</body>
+</html>

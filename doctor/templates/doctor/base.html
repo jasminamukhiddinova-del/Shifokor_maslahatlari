@@ -1,0 +1,331 @@
+{% load static %}
+<!DOCTYPE html>
+<html lang="uz">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>{% block title %}MedPortal{% endblock %}</title>
+  <link rel="stylesheet" href="{% static 'doctor/style.css' %}">
+  <style>
+    * { margin: 0; padding: 0; box-sizing: border-box; }
+
+    body {
+      font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+      background: #f0f4f8;
+      display: flex;
+      flex-direction: column;
+      min-height: 100vh;
+    }
+
+    /* ===== TOP NAVBAR ===== */
+    .topbar {
+      position: fixed;
+      top: 0; left: 0; right: 0;
+      height: 60px;
+      z-index: 1000;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      padding: 0 20px;
+      color: white;
+    }
+
+    /* Doktor — ko'k */
+    .topbar.doctor-bar {
+      background: linear-gradient(90deg, #1565c0, #1e88e5);
+      box-shadow: 0 2px 10px rgba(21,101,192,0.4);
+    }
+
+    /* Bemor — yashil */
+    .topbar.patient-bar {
+      background: linear-gradient(90deg, #00695c, #26a69a);
+      box-shadow: 0 2px 10px rgba(0,105,92,0.4);
+    }
+
+    /* Mehmон — kulrang */
+    .topbar.guest-bar {
+      background: linear-gradient(90deg, #37474f, #546e7a);
+      box-shadow: 0 2px 10px rgba(55,71,79,0.4);
+    }
+
+    .topbar .logo {
+      font-size: 20px;
+      font-weight: 700;
+      letter-spacing: 1px;
+      text-decoration: none;
+      color: white;
+    }
+
+    .topbar .logo span { opacity: 0.8; }
+
+    .topbar .top-right {
+      display: flex;
+      align-items: center;
+      gap: 15px;
+    }
+
+    .topbar .user-info {
+      font-size: 14px;
+      opacity: 0.9;
+    }
+
+    .topbar .top-logout {
+      background: rgba(255,255,255,0.2);
+      border: 1px solid rgba(255,255,255,0.4);
+      color: white;
+      padding: 6px 14px;
+      border-radius: 20px;
+      text-decoration: none;
+      font-size: 13px;
+      transition: 0.3s;
+    }
+
+    .topbar .top-logout:hover {
+      background: rgba(255,255,255,0.35);
+    }
+
+    .hamburger {
+      display: none;
+      flex-direction: column;
+      gap: 5px;
+      cursor: pointer;
+      background: none;
+      border: none;
+      padding: 5px;
+    }
+
+    .hamburger span {
+      display: block;
+      width: 24px;
+      height: 2px;
+      background: white;
+      border-radius: 2px;
+      transition: 0.3s;
+    }
+
+    /* ===== LAYOUT ===== */
+    .layout {
+      display: flex;
+      margin-top: 60px;
+      min-height: calc(100vh - 60px);
+    }
+
+    /* ===== SIDEBAR ===== */
+    .sidebar {
+      width: 240px;
+      min-height: calc(100vh - 60px);
+      position: fixed;
+      top: 60px;
+      left: 0;
+      padding: 20px 0;
+      transition: transform 0.3s;
+      overflow-y: auto;
+    }
+
+    /* Doktor sidebar */
+    .sidebar.doctor-side {
+      background: linear-gradient(180deg, #0d47a1, #1565c0);
+      box-shadow: 2px 0 10px rgba(13,71,161,0.3);
+    }
+
+    /* Bemor sidebar */
+    .sidebar.patient-side {
+      background: linear-gradient(180deg, #004d40, #00695c);
+      box-shadow: 2px 0 10px rgba(0,77,64,0.3);
+    }
+
+    .sidebar .side-section {
+      padding: 10px 15px 5px;
+      font-size: 11px;
+      text-transform: uppercase;
+      letter-spacing: 1px;
+      color: rgba(255,255,255,0.5);
+      margin-top: 10px;
+    }
+
+    .sidebar a {
+      display: flex;
+      align-items: center;
+      gap: 12px;
+      padding: 12px 20px;
+      color: rgba(255,255,255,0.85);
+      text-decoration: none;
+      font-size: 14px;
+      transition: 0.25s;
+      border-left: 3px solid transparent;
+    }
+
+    .sidebar a:hover,
+    .sidebar a.active {
+      background: rgba(255,255,255,0.12);
+      color: white;
+      border-left-color: white;
+    }
+
+    .sidebar a .icon { font-size: 18px; min-width: 22px; }
+
+    .sidebar .side-divider {
+      height: 1px;
+      background: rgba(255,255,255,0.15);
+      margin: 10px 20px;
+    }
+
+    /* ===== MAIN CONTENT ===== */
+    .main-content {
+      margin-left: 240px;
+      padding: 30px;
+      flex: 1;
+      width: calc(100% - 240px);
+    }
+
+    /* ===== MOBILE ===== */
+    @media (max-width: 768px) {
+      .hamburger { display: flex; }
+
+      .sidebar {
+        transform: translateX(-100%);
+        z-index: 999;
+        width: 220px;
+      }
+
+      .sidebar.open { transform: translateX(0); }
+
+      .main-content {
+        margin-left: 0;
+        width: 100%;
+        padding: 20px 15px;
+      }
+    }
+
+    /* ===== FLASH MESSAGES ===== */
+    .flash-messages {
+      margin-bottom: 20px;
+    }
+
+    .flash-messages .alert {
+      padding: 12px 16px;
+      border-radius: 8px;
+      margin-bottom: 8px;
+      font-size: 14px;
+    }
+
+    .alert-success { background: #e8f5e9; color: #2e7d32; border-left: 4px solid #43a047; }
+    .alert-error   { background: #ffebee; color: #c62828; border-left: 4px solid #e53935; }
+    .alert-info    { background: #e3f2fd; color: #1565c0; border-left: 4px solid #1e88e5; }
+  </style>
+</head>
+<body>
+
+{% if user.is_authenticated %}
+
+  {% if user.profile.role == 'doctor' %}
+    <!-- ===== DOKTOR TOPBAR ===== -->
+    <nav class="topbar doctor-bar">
+      <button class="hamburger" onclick="toggleSidebar()">
+        <span></span><span></span><span></span>
+      </button>
+      <a href="{% url 'doctor_dashboard' %}" class="logo">🏥 Med<span>Portal</span></a>
+      <div class="top-right">
+        <span class="user-info">👨‍⚕️ {{ user.username }}</span>
+        <a href="{% url 'logout_view' %}" class="top-logout">Chiqish</a>
+      </div>
+    </nav>
+
+    <!-- ===== DOKTOR SIDEBAR ===== -->
+    <div class="sidebar doctor-side" id="sidebar">
+      <div class="side-section">Asosiy</div>
+      <a href="{% url 'doctor_dashboard' %}"><span class="icon">🏠</span> Bosh sahifa</a>
+      <a href="{% url 'patient_list' %}"><span class="icon">👥</span> Bemorlar</a>
+      
+
+      <div class="side-divider"></div>
+      <div class="side-section">Kontent</div>
+      <a href="{% url 'profile' %}"><span class="icon">👤</span> Profil</a>
+      <a href="{% url 'advice_list' %}"><span class="icon">💊</span> Maslahatlar</a>
+      <a href="{% url 'advice_create' %}"><span class="icon">➕</span> Maslahat qo'shish</a>
+      <a href="{% url 'article_list' %}"><span class="icon">📄</span> Maqolalar</a>
+      <a href="{% url 'article_create' %}"><span class="icon">✍️</span> Maqola qo'shish</a>
+      <a href="{% url 'comments' %}"><span class="icon">💬</span> Izohlar</a>
+
+      <div class="side-divider"></div>
+      <a href="{% url 'logout_view' %}"><span class="icon">🚪</span> Chiqish</a>
+    </div>
+
+  {% elif user.profile.role == 'patient' %}
+    <!-- ===== BEMOR TOPBAR ===== -->
+    <nav class="topbar patient-bar">
+      <button class="hamburger" onclick="toggleSidebar()">
+        <span></span><span></span><span></span>
+      </button>
+      <a href="{% url 'patient_dashboard' %}" class="logo">🏥 Med<span>Portal</span></a>
+      <div class="top-right">
+        <span class="user-info">🧑‍💼 {{ user.username }}</span>
+        <a href="{% url 'logout_view' %}" class="top-logout">Chiqish</a>
+      </div>
+    </nav>
+
+    <!-- ===== BEMOR SIDEBAR ===== -->
+    <div class="sidebar patient-side" id="sidebar">
+      <div class="side-section">Asosiy</div>
+      <a href="{% url 'patient_dashboard' %}"><span class="icon">🏠</span> Bosh sahifa</a>
+      
+
+      <div class="side-divider"></div>
+      <div class="side-section">Xizmatlar</div>
+      <a href="{% url 'profile' %}"><span class="icon">👤</span> Profil</a>
+      <a href="{% url 'patient_advice_list' %}"><span class="icon">💊</span> Maslahatlar</a>
+      <a href="{% url 'patient_article_list' %}"><span class="icon">📄</span> Maqolalar</a>
+      <a href="{% url 'comments' %}"><span class="icon">💬</span> Izohlar</a>
+
+      <div class="side-divider"></div>
+      <a href="{% url 'logout_view' %}"><span class="icon">🚪</span> Chiqish</a>
+    </div>
+
+  {% endif %}
+
+{% else %}
+  <!-- ===== MEHMON TOPBAR ===== -->
+  <nav class="topbar guest-bar">
+    <a href="{% url 'home' %}" class="logo">🏥 <span>Onlayn ShifokorMaslahatlari</span></a>
+    <div class="top-right">
+      <a href="{% url 'login' %}" class="top-logout">Kirish</a>
+      <a href="{% url 'register' %}" class="top-logout">Ro'yxatdan o'tish</a>
+    </div>
+  </nav>
+{% endif %}
+
+<!-- ===== LAYOUT ===== -->
+<div class="layout">
+  <main class="main-content">
+
+    <!-- Flash xabarlar -->
+    {% if messages %}
+      <div class="flash-messages">
+        {% for message in messages %}
+          <div class="alert alert-{% if message.tags %}{{ message.tags }}{% else %}info{% endif %}">
+            {{ message }}
+          </div>
+        {% endfor %}
+      </div>
+    {% endif %}
+
+    {% block content %}{% endblock %}
+  </main>
+</div>
+
+<script>
+  function toggleSidebar() {
+    const sidebar = document.getElementById('sidebar');
+    if (sidebar) sidebar.classList.toggle('open');
+  }
+
+  // Aktiv link
+  document.querySelectorAll('.sidebar a').forEach(link => {
+    if (link.href === window.location.href) {
+      link.classList.add('active');
+    }
+  });
+</script>
+
+</body>
+</html>

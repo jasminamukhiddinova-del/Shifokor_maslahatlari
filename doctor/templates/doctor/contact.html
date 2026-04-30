@@ -1,0 +1,68 @@
+{% extends "doctor/base.html" %}
+
+{% block title %}Bog‘lanish{% endblock %}
+
+{% block content %}
+
+  <section style="
+      min-height: 90vh; 
+      display: flex; 
+      justify-content: center; 
+      align-items: center; 
+      background: linear-gradient(135deg, #e3f2fd, #bbdefb);
+      padding: 40px;
+  ">
+    <div style="
+        background: #fff;
+        padding: 40px;
+        border-radius: 16px;
+        box-shadow: 0 6px 18px rgba(0,0,0,0.15);
+        width: 100%;
+        max-width: 600px;
+        text-align: center;
+        transition: transform 0.3s;
+    " onmouseover="this.style.transform='translateY(-5px)';" onmouseout="this.style.transform='translateY(0)';">
+
+
+  <h2 style="color: #1976d2; margin-bottom: 25px; font-size: 28px;">📞 Bog‘lanish uchun</h2>
+  
+  <ul style="list-style: none; padding: 0; margin: 0;">
+    <li style="margin-bottom: 15px;">
+      <a href="tel:+998953133364" style="text-decoration:none; color:#333; font-size:18px; display:flex; align-items:center; justify-content:center; gap:10px; padding:12px; border-radius:10px; background:#e3f2fd; transition:0.3s;">
+        ☎️ Telefon: <b style="color:#1976d2;">+998 95 313 33 64</b>
+      </a>
+    </li>
+    <li style="margin-bottom: 15px;">
+      <a href="mailto:jasminamukhiddinova@gmail.com" style="text-decoration:none; color:#333; font-size:18px; display:flex; align-items:center; justify-content:center; gap:10px; padding:12px; border-radius:10px; background:#f3e5f5; transition:0.3s;">
+        📧 Email: <b style="color:#8e24aa;">jasminamukhiddinova@gmail.com</b>
+      </a>
+    </li>
+    <li style="margin-bottom: 15px;">
+      <a href="https://t.me/doctorchat" target="_blank" style="text-decoration:none; color:#333; font-size:18px; display:flex; align-items:center; justify-content:center; gap:10px; padding:12px; border-radius:10px; background:#e0f7fa; transition:0.3s;">
+        🌐 Telegram: <b style="color:#0097a7;">@doctorchat</b>
+      </a>
+    </li>
+    <li style="margin-bottom: 15px;">
+      <a href="https://facebook.com/doctorchat" target="_blank" style="text-decoration:none; color:#333; font-size:18px; display:flex; align-items:center; justify-content:center; gap:10px; padding:12px; border-radius:10px; background:#e8eaf6; transition:0.3s;">
+        📘 Facebook: <b style="color:#303f9f;">DoctorChat</b>
+      </a>
+    </li>
+    <li>
+      <a href="https://instagram.com/doctorchat" target="_blank" style="text-decoration:none; color:#333; font-size:18px; display:flex; align-items:center; justify-content:center; gap:10px; padding:12px; border-radius:10px; background:#fce4ec; transition:0.3s;">
+        📸 Instagram: <b style="color:#c2185b;">@doctorchat</b>
+      </a>
+    </li>
+  </ul>
+</div>
+
+
+  </section>
+
+  <style>
+    ul li a:hover {
+      transform: scale(1.05);
+      box-shadow: 0 4px 12px rgba(115, 93, 93, 0.2);
+    }
+  </style>
+
+{% endblock %}

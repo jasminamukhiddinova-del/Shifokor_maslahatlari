@@ -1,0 +1,121 @@
+{% load static %}
+<!DOCTYPE html>
+<html lang="uz">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Ro'yxatdan o'tish</title>
+  <link rel="stylesheet" href="{% static 'doctor/style.css' %}">
+  <style>
+    body {
+      margin: 0;
+      padding: 0;
+      height: 100vh;
+      display: flex;
+      justify-content: center;
+      align-items: center;
+      font-family: Arial, sans-serif;
+
+      background: linear-gradient(135deg, #89f7fe, #66a6ff);
+    }
+
+    .container {
+      background: rgba(255, 255, 255, 0.9); 
+      padding: 30px;
+      border-radius: 15px;
+      box-shadow: 0 8px 20px rgba(0, 0, 0, 0.2);
+      width: 350px;
+      text-align: center;
+      backdrop-filter: blur(8px); 
+    }
+
+    h2 {
+      margin-bottom: 20px;
+      color: #333;
+    }
+
+    p {
+      text-align: left;
+      margin-bottom: 15px;
+    }
+
+    input {
+      width: 100%;
+      padding: 10px;
+      margin-top: 5px;
+      border: 1px solid #ccc;
+      border-radius: 8px;
+      font-size: 14px;
+    }
+
+    button {
+      width: 100%;
+      padding: 12px;
+      margin-top: 10px;
+      background: #66a6ff;
+      border: none;
+      border-radius: 8px;
+      color: white;
+      font-size: 16px;
+      cursor: pointer;
+      transition: 0.3s;
+    }
+
+    button:hover {
+      background: #4d8cff;
+    }
+
+    a {
+      color: #4d8cff;
+      text-decoration: none;
+    }
+
+    a:hover {
+      text-decoration: underline;
+    }
+  </style>
+</head>
+<body>
+  <div class="container">
+    <h2>Ro'yxatdan o'tish</h2>
+
+   <form method="post">
+  {% csrf_token %}
+
+  <!-- ✅ Umumiy xatolar -->
+  {% if form.errors %}
+    <div style="background:#ffe6e6; padding:10px; border-radius:8px; margin-bottom:15px;">
+      {% for field in form %}
+        {% for error in field.errors %}
+          <p style="color:#d93025; margin:3px 0;">⚠️ {{ field.label }}: {{ error }}</p>
+        {% endfor %}
+      {% endfor %}
+      {% for error in form.non_field_errors %}
+        <p style="color:#d93025; margin:3px 0;">⚠️ {{ error }}</p>
+      {% endfor %}
+    </div>
+  {% endif %}
+
+  <p>
+    {{ form.username.label_tag }}<br>
+    {{ form.username }}
+  </p>
+  <p>
+    {{ form.password1.label_tag }}<br>
+    {{ form.password1 }}
+  </p>
+  <p>
+    {{ form.password2.label_tag }}<br>
+    {{ form.password2 }}
+  </p>
+  <p>
+    {{ form.role.label_tag }}<br>
+    {{ form.role }}
+  </p>
+
+  <button type="submit">Ro'yxatdan o'tish</button>
+</form>
+    <p>Allaqachon hisobingiz bormi? <a href="{% url 'login' %}">Kirish</a></p>
+  </div>
+</body>
+</html>

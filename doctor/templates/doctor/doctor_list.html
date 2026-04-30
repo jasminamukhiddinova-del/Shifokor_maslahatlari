@@ -1,0 +1,75 @@
+{% extends 'doctor/base.html' %}
+
+{% block content %}
+  <style>
+    .doctor-list {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 20px;
+      margin-top: 20px;
+    }
+
+    .doctor-card {
+      background: #ffffff;
+      border-radius: 12px;
+      padding: 20px;
+      box-shadow: 0 4px 8px rgba(0,0,0,0.1);
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      transition: transform 0.2s ease, box-shadow 0.2s ease;
+    }
+
+    .doctor-card:hover {
+      transform: translateY(-4px);
+      box-shadow: 0 8px 16px rgba(0,0,0,0.15);
+    }
+
+    .doctor-name {
+      font-size: 16px;
+      font-weight: bold;
+      color: #00796b;
+    }
+
+    .chat-btn {
+      background: #00796b;
+      color: white;
+      padding: 8px 14px;
+      border-radius: 6px;
+      text-decoration: none;
+      font-size: 14px;
+      transition:  0.2s ease;
+    }
+
+    .chat-btn:hover {
+      background: #004d40;
+    }
+
+    /* Telefonlar uchun 1 ustun */
+    @media (max-width: 768px) {
+      .patient-list {
+        grid-template-columns: 1fr;
+      }
+    }
+  </style>
+
+  <h2 style="color:#004d40; text-align:center; margin-top:20px;">👩‍⚕️ Shifokorlar ro‘yxati</h2>
+
+  {% if doctors %}
+    <div class="doctor-list">
+      {% for doctor in doctors %}
+        <div class="doctor-card">
+          <!-- Asosiy foydalanuvchi nomi -->
+          <div class="doctor-name">{{ doctor.user.username }}</div>
+
+          <!-- Agar foydalanuvchida ism va familiya ham bo‘lsa, qo‘shimcha ko‘rsatish mumkin -->
+          {# <div class="doctor-name">{{ doctor.user.first_name }} {{ doctor.user.last_name }}</div> #}
+
+          <a href="{% url 'chat' doctor.user.id %}" class="chat-btn">💬 Chatga yozish</a>
+        </div>
+      {% endfor %}
+    </div>
+  {% else %}
+    <p style="text-align:center; color:#888; margin-top:30px;">Hozircha hech qanday doktorlar mavjud emas.</p>
+  {% endif %}
+{% endblock %}

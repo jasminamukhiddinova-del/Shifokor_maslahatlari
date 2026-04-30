@@ -1,0 +1,41 @@
+<!DOCTYPE html>
+<html lang="uz">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Onlayn Shifokor Maslahatlari</title>
+  <link rel="stylesheet" href="style.css" />
+</head>
+<body>
+  
+  <div class="container">
+    <header>
+      <h1>Onlayn Shifokor Maslahatlari</h1>
+      <button class="login-btn">Kirish</button>
+    </header>
+
+    <main class="consultation-box">
+      <div class="text-section">
+    <form method="POST" action="">
+      {% csrf_token %}
+      <h2>Sizga qanday yordam bera olaman ?</h2>
+      <p>Shifokor bilan maslahat</p>
+      <textarea name="message" placeholder="Muammongizni tasvirlang..."></textarea>
+      <button type="submit" class="send-btn">Yuborish</button>
+    </form>
+        <div class="options">
+          <button>Alomatlarni tekshirish</button>
+          <button>Maqolalarni ko`rish</button>
+        </div>
+      </div>
+      <div class="doctor-img">
+        <img src="https://cdn-icons-png.flaticon.com/512/3774/3774299.png" alt="Doctor" />
+      </div>
+    </main>
+
+    <footer>
+      <p>Yordam kerakmi?</p>
+    </footer>
+  </div>
+</body>
+</html>

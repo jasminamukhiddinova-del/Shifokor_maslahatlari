@@ -1,0 +1,62 @@
+{% load static %}
+<!DOCTYPE html>
+<html lang="uz">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Onlayn Shifokor Maslahatlari</title>
+  <link rel="icon" type="image/png" href="/rasm_videolar/sayt_icon.ico">
+
+  <link rel="stylesheet" href="{% static 'doctor/style.css' %}" all>
+  <link rel="stylesheet" href="{% static 'doctor/style_1.css' %}"  and (max-width: 576px)>
+  <link rel="stylesheet" href="/doctor/static/doctor/style_2.css"  and (min-width: 577px) and (max-width: 992px)>
+  <link rel="stylesheet" href="/doctor/static/doctor/style_3.css" and (min-width: 993px)>
+ 
+
+</head>
+<body>
+  <div class="container">
+
+    <header>
+      <h1>🩺 Onlayn Shifokor Maslahatlari</h1>
+      <nav>
+        
+          <a href="{% url 'login' %}" class="btn login-btn">Kirish</a>
+          <a href="{% url 'register' %}" class="btn register-btn">Ro‘yxatdan o‘tish</a>
+      
+      </nav>
+    </header>
+
+    <main class="consultation-box">
+      <div class="text-section">
+        <form method="POST" action="">
+          {% csrf_token %}
+          <h2>Sizga qanday yordam bera olaman?</h2>
+          <p>Shifokorga savolingizni yuboring</p>
+          <textarea name="message" placeholder="Muammongizni yozing..." required></textarea>
+          <button type="submit" class="send-btn">Yuborish</button>
+        </form>
+        <a href="{% url 'patient_article_list' %}" class="articles-link">📖 Maqolalarni ko‘rish</a>
+      </div>
+
+      <div class="doctor-img">
+        <img src="https://cdn-icons-png.flaticon.com/512/3774/3774299.png" alt="Doctor" />
+        
+      </div>
+      <div>
+        <iframe width="320" height="480" src="https://oz.sputniknews.uz/person_shifokor/"></iframe>
+      </div>
+    </main>
+
+    <footer>
+      <p>&copy; 2025 Doctor Chat Platform. Barcha huquqlar himoyalangan.</p>
+      <p>
+        <a href="{% url 'about' %}">Biz haqimizda</a> |
+        <a href="{% url 'contact' %}">Bog‘lanish</a> |
+        <a href="{% url 'privacy' %}">Maxfiylik siyosati</a> |
+        <a href="{% url 'comments' %}">Izohlar</a>
+      </p>
+    </footer>
+  </div>
+</body>
+</html>
